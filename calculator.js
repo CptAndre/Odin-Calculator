@@ -32,6 +32,14 @@ function operate(value1,value2,operator){
     }
 }
 
-console.log(operate(5,2,"*"));
-console.log(operate(4,0,"/"));
-console.log(operate(5,-6,"+"));
+function addNumber(value) {
+    display.value += value;
+}
+
+function cle() {
+    display.value = '';
+}
+
+function del() {
+    display.value = display.value.slice(0, -1);
+}
