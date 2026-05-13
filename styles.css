@@ -1,0 +1,42 @@
+body {
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.calculatorbody{
+    width: 600px;
+}
+
+button{
+    width:25%;
+    height:50px;
+    box-sizing: border-box;
+    border:1px solid white;
+}
+
+.buttons{
+    display:flex;
+    flex-wrap: wrap;
+}
+
+#display{
+    width: 100%;
+    height: 30px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px;
+}
+
+#operator{
+    background-color:lightgray;
+}
+
+#operatordelete{
+    background-color: orange;
+}
+
+#equaloperator{
+    background-color: deepskyblue;
+}
