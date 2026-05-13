@@ -17,4 +17,21 @@ function divide(num1,num2){
     return num1/num2;
 }
 
-console.log(add(1,2),subtract(3,4),multiply(2,2),divide(2,0),divide(6,3));
+function operate(value1,value2,operator){
+    if(operator === "+"){
+        return add(value1,value2);
+    }
+    if(operator === "-"){
+        return subtract(value1,value2);
+    }
+    if(operator === "*"){
+        return multiply(value1,value2);
+    }
+    if(operator === "/"){
+        return divide(value1,value2);
+    }
+}
+
+console.log(operate(5,2,"*"));
+console.log(operate(4,0,"/"));
+console.log(operate(5,-6,"+"));
