@@ -73,3 +73,45 @@ function divide(num1,num2){
     }
     return num1/num2;
 }
+
+document.addEventListener('keydown', event => {
+    const key = event.key;
+    
+    if (key >= '0' && key <= '9') {
+        addNumber(key);
+    }
+
+    else if (key === '.') {
+        addNumber('.');
+    }
+
+    else if (key === '+' || key === '-') {
+        event.preventDefault();
+        handleOperator(key);
+    }
+
+    else if (key === '*') {
+        event.preventDefault();
+        handleOperator('*');
+    }
+
+    else if (key === '/' || key === ':') {
+        event.preventDefault();
+        handleOperator('/');
+    }
+
+    else if (key === 'Enter' || key === '=') {
+        event.preventDefault();
+        calculate();
+    }
+
+    else if (key === 'Backspace') {
+        event.preventDefault();
+        del();
+    }
+
+    else if (key === 'Escape' || key.toLowerCase() === 'c') {
+        event.preventDefault();
+        cle();
+    }
+});
