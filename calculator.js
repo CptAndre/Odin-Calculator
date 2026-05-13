@@ -1,20 +1,43 @@
-function add (num1,num2){
-    return num1+num2;
+let firstValue = null;
+let operator = null;
+let operatorPressed = false;
+
+function addNumber(value) {
+    display.value += value;
 }
 
-function subtract(num1,num2){
-    return num1-num2;
+function cle() {
+    display.value = '';
+    firstValue = null;
+    operator = null;
+    operatorPressed = false;
 }
 
-function multiply(num1,num2){
-    return num1*num2;
+function del() {
+    display.value = display.value.slice(0, -1);
 }
 
-function divide(num1,num2){
-    if (num2 === 0){
-        return "indefinite";
+function handleOperator(op) {
+    if (!operatorPressed) {
+        firstValue = parseFloat(display.value);
+        operator = op;
+        display.value += ' ' + op + ' ';
+        operatorPressed = true;
     }
-    return num1/num2;
+}
+
+function calculate() {
+    const parts = display.value.split(' ');
+    const secondValue = parseFloat(parts[parts.length - 1]);
+    
+    if (firstValue === null || operator === null) return;
+    
+    const result = operate(firstValue, secondValue, operator);
+    display.value = result;
+    
+    firstValue = null;
+    operator = null;
+    operatorPressed = false;
 }
 
 function operate(value1,value2,operator){
@@ -32,14 +55,21 @@ function operate(value1,value2,operator){
     }
 }
 
-function addNumber(value) {
-    display.value += value;
+function add (num1,num2){
+    return num1+num2;
 }
 
-function cle() {
-    display.value = '';
+function subtract(num1,num2){
+    return num1-num2;
 }
 
-function del() {
-    display.value = display.value.slice(0, -1);
+function multiply(num1,num2){
+    return num1*num2;
+}
+
+function divide(num1,num2){
+    if (num2 === 0){
+        return "indefinite";
+    }
+    return num1/num2;
 }

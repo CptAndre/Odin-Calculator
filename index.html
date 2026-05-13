@@ -22,11 +22,11 @@
                 <button onclick="addNumber('1')">1</button>
                 <button onclick="addNumber('0')">0</button>
                 <button onclick="addNumber('.')">.</button>
-                <button onclick="addNumber('=')" id="equaloperator">=</button>
-                <button onclick="addNumber('/')" id="operator">/</button>
-                <button onclick="addNumber('*')" id="operator">*</button>
-                <button onclick="addNumber('-')" id="operator">-</button>
-                <button onclick="addNumber('+')" id="operator">+</button>
+                <button onclick="calculate()" id="equaloperator">=</button>
+                <button onclick="handleOperator('/')" id="operator">/</button>
+                <button onclick="handleOperator('*')" id="operator">*</button>
+                <button onclick="handleOperator('-')" id="operator">-</button>
+                <button onclick="handleOperator('+')" id="operator">+</button>
                 <button onclick="del('DEL')" id="operatordelete">DELETE</button>           
                 <button onclick="cle('CLE')" id="operatordelete">CLEAR</button>
             </div>
