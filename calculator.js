@@ -14,10 +14,50 @@ function cle() {
 }
 
 function del() {
+    if (display.value === '') return;
+
+    if (operatorPressed && display.value.endsWith(' ')) {
+        const currentValue = display.value.slice(0, -3).trimEnd();
+        display.value = currentValue;
+        firstValue = currentValue === '' ? null : parseFloat(currentValue);
+        operator = null;
+        operatorPressed = false;
+        return;
+    }
+
     display.value = display.value.slice(0, -1);
+
+    if (display.value === '') {
+        firstValue = null;
+        operator = null;
+        operatorPressed = false;
+    }
 }
 
 function handleOperator(op) {
+    if (display.value === '') return;
+
+    if (operatorPressed && !display.value.endsWith(' ')) {
+        const parts = display.value.split(' ');
+        const secondValue = parseFloat(parts[parts.length - 1]);
+
+        if (Number.isNaN(secondValue)) return;
+
+        const result = operate(firstValue, secondValue, operator);
+        display.value = result;
+        firstValue = result;
+        operator = op;
+        display.value += ' ' + op + ' ';
+        operatorPressed = true;
+        return;
+    }
+
+    if (operatorPressed && display.value.endsWith(' ')) {
+        display.value = display.value.slice(0, -3) + ' ' + op + ' ';
+        operator = op;
+        return;
+    }
+
     if (!operatorPressed) {
         firstValue = parseFloat(display.value);
         operator = op;
@@ -30,7 +70,7 @@ function calculate() {
     const parts = display.value.split(' ');
     const secondValue = parseFloat(parts[parts.length - 1]);
     
-    if (firstValue === null || operator === null) return;
+    if (firstValue === null || operator === null || Number.isNaN(secondValue)) return;
     
     const result = operate(firstValue, secondValue, operator);
     display.value = result;
